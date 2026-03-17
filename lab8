@@ -1,0 +1,42 @@
+#include <iostream>
+#include <windows.h>
+using namespace std;
+
+bool isPrime(int n)
+{
+    if (n < 2) return false;
+
+    for (int i = 2; i <= n / 2; i++)
+        if (n % i == 0)
+            return false;
+
+    return true;
+}
+
+int main()
+{
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
+
+    const int SIZE = 30;
+    int arr[SIZE];
+    int sum = 0;
+
+    cout << "Введіть 30 цілих чисел:\n";
+
+    for (int i = 0; i < SIZE; i++)
+    {
+        cout << "Елемент " << i + 1 << ": ";
+        cin >> arr[i];
+    }
+
+    for (int i = 0; i < SIZE; i++)
+    {
+        if (isPrime(i + 1))
+            sum += arr[i];
+    }
+
+    cout << "\nСума елементів з простими порядковими номерами: " << sum << endl;
+
+    return 0;
+}
